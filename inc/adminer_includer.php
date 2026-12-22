@@ -44,6 +44,22 @@ function get_nonce(){
 
 
 
+// Do not let browsers store assets served by a different Adminer version
+if ( isset( $_GET['file'] ) ) {
+	// Adminer answers 304 to any conditional request, even for outdated files
+	unset( $_SERVER['HTTP_IF_MODIFIED_SINCE'] );
+
+	// Runs right before the headers are sent, after Adminer has set its own
+	header_register_callback( function () {
+		$requested = strtok( (string) ( $_GET['version'] ?? '' ), ' +' );
+		if ( defined( 'Adminer\VERSION' ) && constant( 'Adminer\VERSION' ) !== $requested ) {
+			header_remove( 'Expires' );
+			header_remove( 'Last-Modified' );
+			header( 'Cache-Control: no-store' );
+		}
+	} );
+}
+
 ob_end_clean();
 if( defined('PEXLECHRIS_ADMINER_INCLUDE_FILE_ABSPATH') && file_exists( PEXLECHRIS_ADMINER_INCLUDE_FILE_ABSPATH ) ){
 	include PEXLECHRIS_ADMINER_INCLUDE_FILE_ABSPATH;
