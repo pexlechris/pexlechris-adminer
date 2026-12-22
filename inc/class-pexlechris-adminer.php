@@ -340,4 +340,55 @@ class Pexlechris_Adminer extends Adminer\Adminer
 		<?php
 	}
 
+    /**
+     * Replace Adminer's service worker with a one-time asset refresh per build.
+     * Called by Adminer >= 6.0.2, ignored by older versions.
+     */
+    function serviceWorker() {
+        // Never reload the result of a POST request, it could resubmit a query
+        $can_reload = 'GET' === ( $_SERVER['REQUEST_METHOD'] ?? '' ) ? 'true' : 'false';
+
+        $js = <<<'JS'
+(async canReload => {
+        try {
+                // Remove only Adminer's own worker and caches
+                if (navigator.serviceWorker) {
+                        const reg = await navigator.serviceWorker.getRegistration();
+                        const worker = reg && (reg.active || reg.waiting || reg.installing);
+                        if (worker && worker.scriptURL.includes('file=worker.js')) {
+                                await reg.unregister();
+                        }
+                }
+                if (window.caches) {
+                        const keys = await caches.keys();
+                        await Promise.all(keys.filter(k => k.startsWith('adminer-')).map(k => caches.delete(k)));
+                }
+
+                // The stylesheet URL contains the version and the build hash
+                const link = document.querySelector('link[href*="file=default.css"]');
+                const key = 'pexlechris_adminer_build';
+                if (!canReload || !link) return;
+                const build = link.href.split('version=')[1];
+                if (!build || localStorage.getItem(key) === build) return;
+
+                // Bypass the HTTP cache and overwrite the stored copies
+                const files = ['default.css', 'dark.css', 'functions.js', 'jush.js', 'logo.svg'];
+                const responses = await Promise.all(files.map(f =>
+                        fetch(link.href.replace('default.css', f), { cache: 'reload' })
+                ));
+                if (!responses.every(r => r.ok)) return;
+
+                // Save before reloading, to prevent a reload loop
+                localStorage.setItem(key, build);
+                location.reload();
+        } catch (e) {
+                // Keep Adminer usable if storage or network fails
+        }
+})
+JS;
+
+        echo Adminer\script( $js . "($can_reload);" );
+    }
+
+
 }
