@@ -43,6 +43,23 @@ function get_nonce(){
 }
 
 
+function pexlechris_adminer_get_locale()
+{
+	$wp_user_locale = get_user_locale();
+	$expl = explode('_', $wp_user_locale);
+	$adminer_locale = $expl[0];
+
+	/**
+	 * Filter the locale of Adminer UI.
+	 *
+	 * @since 3.1.0
+	 *
+	 * @param string $adminer_locale
+	 */
+	return apply_filters('pexlechris_adminer_locale', $adminer_locale);
+}
+
+$_COOKIE['adminer_lang'] = pexlechris_adminer_get_locale();
 
 ob_end_clean();
 if( defined('PEXLECHRIS_ADMINER_INCLUDE_FILE_ABSPATH') && file_exists( PEXLECHRIS_ADMINER_INCLUDE_FILE_ABSPATH ) ){
