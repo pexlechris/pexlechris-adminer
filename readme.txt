@@ -4,9 +4,9 @@ Plugin Name: Database Manager - WP Adminer
 Author: Pexle Chris
 Author URI: https://www.pexlechris.dev
 Tags: Adminer, Database, sql, mysql, mariadb
-Version: 4.3.5
-Stable tag: 4.3.5
-Adminer version: 6.3.2
+Version: 4.3.6
+Stable tag: 4.3.6
+Adminer version: 6.3.3
 Requires at least: 4.7.0
 Tested up to: 7.2
 Requires PHP: 7.0
@@ -155,6 +155,11 @@ $dropdown_items = apply_filters('pexlechris_adminer_adminbar_dropdown_items', $d
 
 
 == Changelog ==
+= 4.3.6 =
+* [New]: New Adminer version 6.3.3! Updated from original [Adminer](https://www.adminer.org/en/).
+* [Enhancement]: Get user language in every load using cookie adminer_lang, instead of auto-login
+* [Removed]: Pexlechris_Adminer::get_wp_locale() method removed
+
 = 4.3.5 =
 * Tested up to: 7.2
 * [New]: New Adminer version 6.3.2! Updated from original [Adminer](https://www.adminer.org/en/).
