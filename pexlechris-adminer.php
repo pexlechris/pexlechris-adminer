@@ -2,9 +2,9 @@
 /**
  * Plugin Name: Database Manager - WP Adminer
  * Description: Manage the database from your WordPress Dashboard using Adminer.
- * Version: 4.3.5
- * Stable tag: 4.3.5
- * Adminer version: 6.3.2
+ * Version: 4.3.6
+ * Stable tag: 4.3.6
+ * Adminer version: 6.3.3
  * Author: Pexle Chris
  * Author URI: https://www.pexlechris.dev
  * Contributors: pexlechris
