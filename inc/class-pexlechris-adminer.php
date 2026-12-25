@@ -301,7 +301,6 @@ class Pexlechris_Adminer extends Adminer\Adminer
             #breadcrumb > a:nth-child(2){
                 width: 17px;
                 display: inline-block;
-                margin-left: -14px;
                 color: transparent;
                 margin-right: -23px;
                 pointer-events: none;
