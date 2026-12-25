@@ -46,6 +46,10 @@ You can access the WP Adminer from the below positions:
 
 == Frequently Asked Questions ==
 
+= Imunify deletes `adminer.php`. How can I prevent this? =
+If Imunify removes `adminer.php`, add its path to the Ignore List in both Proactive Defense and Malware Scanner (Imunify UI > Malware Scanner > Ignore List). Only do this for the legitimate `adminer.php` file included with this plugin when the plugin was installed from the official WordPress.org Plugin Directory.
+
+
  = Is it safe? =
  Yes, because only administrators have access to WP Adminer. If a guest tries to access the WP Adminer URL, a 404 page will be shown up.
 
